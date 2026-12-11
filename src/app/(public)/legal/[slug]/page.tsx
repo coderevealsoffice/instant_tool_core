@@ -6,7 +6,7 @@ import Link from "next/link"
 import { FileText, ChevronRight, Clock, ShieldCheck, ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 3600
 
 const LEGAL_SLUGS = ["privacy-policy", "terms-of-service", "refund-policy", "cookie-policy", "disclaimer"]
 

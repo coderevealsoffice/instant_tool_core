@@ -27,7 +27,8 @@ import { GenericToolUploader } from "@/components/tools/GenericToolUploader"
 import { NoFileToolStarter } from "@/components/tools/NoFileToolStarter"
 import { YoutubeDownloaderCanvas } from "@/components/workspace/tools/video/youtube-downloader-canvas"
 import { InstagramDownloaderCanvas } from "@/components/workspace/tools/video/instagram-downloader-canvas"
-import { MonitorPlay, Video, Mic, MessageSquare, Palette, Code2, FileCode2, Camera } from "lucide-react"
+import { QrCanvas } from "@/components/workspace/tools/qr-canvas"
+import { MonitorPlay, Video, Mic, MessageSquare, Palette, Code2, FileCode2, Camera, QrCode } from "lucide-react"
 
 // Text Tools
 import { WordCounterCanvas } from "@/components/workspace/tools/text/WordCounterCanvas"
@@ -546,7 +547,21 @@ export const toolsRegistry: Record<string, Record<string, ToolConfig>> = {
       toolComponent: <ChangeVolume />,
       ...generateSEOData("Change Audio Volume", "audio")
     },
+    "volume": {
+      title: "Change Audio Volume",
+      description: "Increase or decrease the volume of your audio files.",
+      headerColorClass: "bg-blue-600",
+      toolComponent: <ChangeVolume />,
+      ...generateSEOData("Change Audio Volume", "audio")
+    },
     "change-speed": {
+      title: "Change Audio Speed",
+      description: "Speed up or slow down an audio file.",
+      headerColorClass: "bg-blue-600",
+      toolComponent: <ChangeAudioSpeed />,
+      ...generateSEOData("Change Audio Speed", "audio")
+    },
+    "speed": {
       title: "Change Audio Speed",
       description: "Speed up or slow down an audio file.",
       headerColorClass: "bg-blue-600",
@@ -1270,7 +1285,7 @@ export const toolsRegistry: Record<string, Record<string, ToolConfig>> = {
     },
     "ai-text-humanizer": {
       title: "AI Text Humanizer",
-      description: "Rewrite AI-generated text to sound 100% human and natural. Bypass AI detectors effortlessly.",
+      description: "Refine AI-assisted drafts to sound natural, clear, and authentic with improved editorial flow.",
       headerColorClass: "bg-orange-600",
       toolComponent: <AiTextHumanizerCanvas />,
       ...generateSEOData("AI Text Humanizer", "text")
@@ -1380,6 +1395,71 @@ export const toolsRegistry: Record<string, Record<string, ToolConfig>> = {
         />
       ),
       ...generateSEOData("Code to Image", "text")
+    }
+  },
+  "qr-tools": {
+    "url": {
+      title: "URL QR Code Generator",
+      description: "Generate scannable high-resolution QR codes for website links and landing pages.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("URL QR Code Generator", "text")
+    },
+    "text": {
+      title: "Text QR Code Generator",
+      description: "Encode plain text, messages, or notes into custom scannable QR codes.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("Text QR Code Generator", "text")
+    },
+    "email": {
+      title: "Email QR Code Generator",
+      description: "Create QR codes that pre-fill recipient email addresses and subject lines.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("Email QR Code Generator", "text")
+    },
+    "wifi": {
+      title: "WiFi QR Code Generator",
+      description: "Share home or guest WiFi network credentials securely via a scannable QR code.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("WiFi QR Code Generator", "text")
+    },
+    "phone": {
+      title: "Phone QR Code Generator",
+      description: "Generate one-tap dial QR codes for business cards and support desks.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("Phone QR Code Generator", "text")
+    },
+    "vcard": {
+      title: "vCard QR Code Generator",
+      description: "Share digital contact cards and business details via custom QR codes.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("vCard QR Code Generator", "text")
+    },
+    "location": {
+      title: "Location QR Code Generator",
+      description: "Create scannable map coordinate QR codes for storefronts and events.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("Location QR Code Generator", "text")
+    },
+    "generator": {
+      title: "QR Code Generator",
+      description: "Create custom color QR codes for links, text, and business assets free.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("QR Code Generator", "text")
+    },
+    "qr-generator": {
+      title: "QR Code Generator",
+      description: "Create custom color QR codes for links, text, and business assets free.",
+      headerColorClass: "bg-amber-600",
+      toolComponent: <QrCanvas />,
+      ...generateSEOData("QR Code Generator", "text")
     }
   },
   "seo-tools": {
@@ -2136,8 +2216,8 @@ export const toolsRegistry: Record<string, Record<string, ToolConfig>> = {
           icon: <Zap className="w-6 h-6 text-red-500" />
         },
         {
-          title: "1-Click Humanize",
-          description: "Rewrite flagged sentences on the spot to pass AI detection checks.",
+          title: "Interactive Clarity Refinement",
+          description: "Improve repetitive phrasing on the spot for natural flow and editorial readability.",
           icon: <Sparkles className="w-6 h-6 text-red-500" />
         },
         {
@@ -2180,12 +2260,5 @@ export function getToolConfig(category: string, slug: string): ToolConfig | null
   if (toolsRegistry[category] && toolsRegistry[category][slug]) {
     return toolsRegistry[category][slug]
   }
-  
-  // Fallback for tools dynamically linked but not fully detailed in registry yet
-  return {
-    title: slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
-    description: `Online tool for ${slug.replace("-", " ")}.`,
-    headerColorClass: category === "video-tools" ? "bg-slate-800" : category === "audio-tools" ? "bg-blue-600" : category === "pdf-tools" ? "bg-red-600" : "bg-emerald-600",
-    toolComponent: <ComingSoonUploader toolName={slug} />
-  }
+  return null
 }

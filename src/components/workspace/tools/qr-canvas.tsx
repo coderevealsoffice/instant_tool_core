@@ -1,5 +1,7 @@
+"use client"
+
 import { useWorkspaceStore } from "@/store/workspace-store"
-import { QrCode, Type, Link as LinkIcon, Palette } from "lucide-react"
+import { QrCode, Type, Link as LinkIcon, Palette, Download } from "lucide-react"
 import { useState, useEffect } from "react"
 import QRCode from "qrcode"
 
@@ -150,9 +152,23 @@ export function QrCanvas() {
           </div>
         )}
 
-        <div className="mt-8 bg-blue-50 border border-blue-100 p-4 rounded-xl text-blue-800 text-sm w-full text-center">
-          <p>Click <strong>Process Tool</strong> in the top right to finalize and download your high-resolution QR code!</p>
-        </div>
+        {previewUrl && (
+          <button
+            type="button"
+            onClick={() => {
+              const a = document.createElement("a")
+              a.href = previewUrl
+              a.download = "instanttool-qr-code.png"
+              document.body.appendChild(a)
+              a.click()
+              document.body.removeChild(a)
+            }}
+            className="mt-6 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#D7FB8E] hover:bg-[#cbf777] text-slate-950 font-semibold text-sm border border-black/10 shadow-xs transition-all cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            Download QR Code (PNG)
+          </button>
+        )}
       </div>
       
     </div>

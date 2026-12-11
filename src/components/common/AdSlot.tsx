@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useSession } from "next-auth/react"
 
 interface AdSlotProps {
   slotId: string
@@ -8,87 +9,98 @@ interface AdSlotProps {
 }
 
 export function AdSlot({ slotId, className = "" }: AdSlotProps) {
+  const { status } = useSession()
   const adRef = useRef<HTMLDivElement>(null)
-  const [data, setData] = useState<{ isPro: boolean } | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isPro, setIsPro] = useState(false)
+  const [checkedPro, setCheckedPro] = useState(false)
+
+  const resolvedSlotId = /^\d+$/.test(slotId)
+    ? slotId
+    : (process.env.NEXT_PUBLIC_ADSENSE_DEFAULT_SLOT || "")
+  const hasValidNumericSlot = /^\d+$/.test(resolvedSlotId)
 
   useEffect(() => {
+    // Only query subscription status for authenticated users; anonymous visitors/crawlers are never Pro
+    if (status === "unauthenticated") {
+      setIsPro(false)
+      setCheckedPro(true)
+      return
+    }
+    if (status !== "authenticated") return
+
+    let active = true
     fetch("/api/user/is-pro")
       .then((res) => res.json())
       .then((json) => {
-        setData(json)
-        setIsLoading(false)
+        if (active) {
+          setIsPro(Boolean(json?.isPro))
+          setCheckedPro(true)
+        }
       })
-      .catch((err) => {
-        console.error("Failed to check pro status", err)
-        setIsLoading(false)
+      .catch(() => {
+        if (active) {
+          setIsPro(false)
+          setCheckedPro(true)
+        }
       })
-  }, [])
+    return () => {
+      active = false
+    }
+  }, [status])
 
   useEffect(() => {
-    // Only initialize ads if user is NOT a pro member and we have finished loading
-    if (isLoading || !data || data.isPro || !adRef.current) return;
+    if (!hasValidNumericSlot || !checkedPro || isPro || !adRef.current) return
 
-    const currentAdRef = adRef.current;
-    let initialized = false;
+    const currentAdRef = adRef.current
+    let initialized = false
 
-    const observer = new IntersectionObserver((entries) => {
-      const [entry] = entries;
-      // Ensure the ad slot has some width before pushing
-      if (entry.isIntersecting && !initialized) {
-        // Double check width after a short delay to allow layout to settle
-        setTimeout(() => {
-          if (currentAdRef && currentAdRef.clientWidth > 0) {
-            initialized = true;
-            try {
-              // @ts-ignore
-              (window.adsbygoogle = window.adsbygoogle || []).push({});
-              console.log(`AdSlot initialized for slot ID: ${slotId}`);
-            } catch (e) {
-              console.warn("AdSense push failed:", e);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries
+        if (entry.isIntersecting && !initialized) {
+          setTimeout(() => {
+            if (currentAdRef && currentAdRef.clientWidth > 0) {
+              initialized = true
+              try {
+                // @ts-ignore
+                ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+              } catch {
+                // AdSense script may be blocked by user's ad blocker
+              }
             }
-          }
-        }, 200);
-        observer.unobserve(currentAdRef);
-      }
-    }, { threshold: 0 });
+          }, 200)
+          observer.unobserve(currentAdRef)
+        }
+      },
+      { threshold: 0 }
+    )
 
-    observer.observe(currentAdRef);
+    observer.observe(currentAdRef)
+    return () => observer.disconnect()
+  }, [hasValidNumericSlot, checkedPro, isPro])
 
-    return () => {
-      observer.disconnect();
-    };
-  }, [slotId, isLoading, data])
-
-  // Don't render the ad slot at all if they are a Pro user
-  if (data?.isPro) {
+  // Do not render empty placeholder boxes when AdSense Auto Ads is active or no numeric ad-unit ID is configured
+  if (!hasValidNumericSlot || isPro) {
     return null
   }
-
-  // Optionally, you can return null or a skeleton while loading
-  if (isLoading) {
-    return <div className={`animate-pulse bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center ${className}`} style={{ minHeight: "100px" }} />
-  }
-
-  const isNumericSlot = /^\d+$/.test(slotId)
 
   return (
     <div className={`w-full my-6 flex flex-col items-center justify-center ${className}`}>
       <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600 mb-1.5 select-none">
         Advertisement
       </span>
-      <div 
-        ref={adRef} 
+      <div
+        ref={adRef}
         className="w-full overflow-hidden flex items-center justify-center min-h-[90px] bg-slate-50/50 dark:bg-slate-900/30 rounded-xl border border-slate-100 dark:border-slate-800/60"
       >
-        <ins 
+        <ins
           className="adsbygoogle"
           style={{ display: "block", minWidth: "250px", width: "100%", textAlign: "center" }}
           data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-1199452179361457"}
-          {...(isNumericSlot ? { "data-ad-slot": slotId } : {})}
+          data-ad-slot={resolvedSlotId}
           data-ad-format="auto"
           data-full-width-responsive="true"
-        ></ins>
+        />
       </div>
     </div>
   )

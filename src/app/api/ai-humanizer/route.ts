@@ -21,8 +21,8 @@ export async function POST(req: NextRequest) {
 
     const ai = new GoogleGenAI({ apiKey });
 
-    const systemPrompt = `You are an expert editor and copywriter who specializes in making AI-generated text sound 100% human, natural, and engaging.
-The user wants to "humanize" a piece of text to bypass AI detectors and read more naturally.
+    const systemPrompt = `You are an expert editor and copywriter who specializes in making AI-assisted drafts sound 100% human, natural, clear, and engaging.
+The user wants to refine a piece of text to improve readability, editorial flow, and conversational clarity.
 
 Tone requested: ${tone || 'Natural'}
 Readability level: ${level || 'High School'}

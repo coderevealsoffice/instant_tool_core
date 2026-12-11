@@ -48,5 +48,10 @@ export default auth((req: any) => {
 })
 
 export const config = {
-  matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
+  matcher: [
+    "/dashboard/:path*",
+    "/admin/:path*",
+    "/super-admin/:path*",
+    "/employee/:path*",
+  ],
 }

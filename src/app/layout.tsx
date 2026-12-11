@@ -106,7 +106,8 @@ export default function RootLayout({
         {/* Agentic Resource Discovery (ARD) Specification for AI Agents */}
         <link rel="ard" type="application/json" href="/.well-known/ard.json" />
 
-        {/* Google AdSense Primary Script Tag - Static in <head> for AdSense Crawler Verification */}
+        {/* Google AdSense Verification Meta Tag & Primary Script Tag */}
+        <meta name="google-adsense-account" content="ca-pub-1199452179361457" />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1199452179361457"

@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button"
 import { AdSlot } from "@/components/common/AdSlot"
 import type { Metadata } from "next"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 3600
 
 function resolveCategoryInfo(categorySlug: string) {
   const normalized = categorySlug.toLowerCase().trim()

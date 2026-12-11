@@ -3,6 +3,8 @@ import { getToolConfig } from "@/lib/tools-registry"
 import { ToolPageTemplate } from "@/components/tools/ToolPageTemplate"
 import { notFound } from "next/navigation"
 
+export const revalidate = 3600
+
 interface DynamicToolPageProps {
   params: Promise<{
     category: string
