@@ -11,7 +11,7 @@ export const metadata = {
   },
   keywords: [
     "InstantTool FAQ", "file tools help", "webassembly privacy faq", "is instant tool free",
-    "pdf tools questions", "video downloader faq", "InstantTool support"
+    "pdf tools questions", "pdf compression faq", "InstantTool support"
   ],
   openGraph: {
     title: "Frequently Asked Questions (FAQ) | InstantTool",

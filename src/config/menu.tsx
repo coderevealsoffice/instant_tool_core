@@ -27,7 +27,7 @@ export const MAIN_MENU: MenuItem[] = [
   { label: "PDF Tools", href: "/#pdf-tools" },
   { label: "Text Tools", href: "/#text-tools" },
   { label: "Color Tools", href: "/#color-tools" },
-  { label: "Downloaders", href: "/#downloaders" },
+  { label: "Image Tools", href: "/image-tools" },
   { label: "Converters", href: "/#converters" },
   { label: "Blog", href: "/blog" },
   { label: "Pricing", href: "/pricing" }
@@ -68,16 +68,6 @@ export const TOOL_CATEGORIES = [
       { name: "Change Video Speed", description: "Speed up clips up to 4x for time-lapses or slow down for dramatic effect.", icon: <FastForward className="w-5 h-5" />, href: "/video-tools/speed" },
       { name: "Stabilize Video", description: "Smooth out shaky handheld camera movements automatically using gyro smoothing.", icon: <Activity className="w-5 h-5" />, href: "/video-tools/stabilize" },
       { name: "Video Recorder", description: "Capture high-definition video directly from your webcam with audio recording.", icon: <Video className="w-5 h-5" />, href: "/video-tools/recorder" },
-    ]
-  },
-  {
-    title: "Downloaders",
-    tools: [
-      { name: "YouTube Downloader", description: "Download high-quality videos and media from YouTube instantly.", icon: <MonitorPlay className="w-5 h-5" />, href: "/video-tools/youtube-downloader" },
-      { name: "Instagram Downloader", description: "Download high-quality videos and media from Instagram instantly.", icon: <Camera className="w-5 h-5" />, href: "/video-tools/instagram-downloader" },
-      { name: "X Downloader", description: "Download high-quality videos and media from X instantly.", icon: <MonitorPlay className="w-5 h-5" />, href: "/video-tools/youtube-downloader" },
-      { name: "Facebook Downloader", description: "Download high-quality videos and media from Facebook instantly.", icon: <MonitorPlay className="w-5 h-5" />, href: "/video-tools/youtube-downloader" },
-      { name: "LinkedIn Downloader", description: "Download high-quality videos and media from LinkedIn instantly.", icon: <MonitorPlay className="w-5 h-5" />, href: "/video-tools/youtube-downloader" },
     ]
   },
   {
@@ -198,13 +188,13 @@ export const FOOTER_MENU: FooterSection[] = [
     ]
   },
   {
-    title: "Downloaders",
+    title: "Image & QR",
     items: [
-      { label: "YouTube Downloader", href: "/video-tools/youtube-downloader" },
-      { label: "Instagram Downloader", href: "/video-tools/instagram-downloader" },
-      { label: "X Downloader", href: "/video-tools/youtube-downloader" },
-      { label: "Facebook Downloader", href: "/video-tools/youtube-downloader" },
-      { label: "LinkedIn Downloader", href: "/video-tools/youtube-downloader" },
+      { label: "Bulk Image Compressor", href: "/image-tools/bulk-compressor" },
+      { label: "HEIC to JPG", href: "/image-tools/heic-to-jpg" },
+      { label: "Image Converter", href: "/converters/image" },
+      { label: "Color Palette", href: "/color-tools/color-palette" },
+      { label: "QR Code Generator", href: "/qr-tools/generator" },
     ]
   },
   {

@@ -14,7 +14,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://devigo.cloud"),
   title: "InstantTool - Free Online Tools (PDF Alternative, Compress PDF, Video & AI Tools)",
-  description: "Free online tools to compress PDF, merge & split documents, convert video to audio, and download YouTube media. 100% private in-browser WebAssembly.",
+  description: "Free online tools to compress PDF, merge & split documents, convert video to audio, and optimize images. 100% private in-browser WebAssembly.",
   robots: {
     index: true,
     follow: true,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "pdf to excel",
     "pdf editor online",
     "caption generator free",
-    "youtube downloader",
+    "qr code generator",
     "color picker online",
     "video to audio converter online free",
     "image compressor",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "InstantTool - Free Online Tools (PDF, Video & AI)",
-    description: "Free online tools to compress PDF, merge & split documents, convert video to audio, and download YouTube media. 100% private in-browser WebAssembly.",
+    description: "Free online tools to compress PDF, merge & split documents, convert video to audio, and optimize images. 100% private in-browser WebAssembly.",
     url: "/",
     siteName: "InstantTool",
     images: [
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "InstantTool - Free Online Tools (PDF, Video & AI)",
-    description: "Free online tools to compress PDF, merge & split documents, convert video to audio, and download YouTube media. 100% private in-browser WebAssembly.",
+    description: "Free online tools to compress PDF, merge & split documents, convert video to audio, and optimize images. 100% private in-browser WebAssembly.",
     images: ["https://images.unsplash.com/photo-1618044733300-9472054094ee?auto=format&fit=crop&w=1200&q=80"],
   },
   verification: {

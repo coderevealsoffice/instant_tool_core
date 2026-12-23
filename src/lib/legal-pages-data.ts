@@ -312,7 +312,7 @@ export const DEFAULT_LEGAL_PAGES: Record<string, LegalContent> = {
       <ul>
         <li>Measuring page rendering speeds and client-side WebAssembly execution latencies across diverse operating systems and browsers.</li>
         <li>Identifying broken links, 404 errors, and JavaScript exceptions in real-time.</li>
-        <li>Compiling non-personally identifiable telemetry regarding which tools (e.g., PDF compressor vs. YouTube downloader) experience the highest demand, assisting in cloud infrastructure capacity planning.</li>
+        <li>Compiling non-personally identifiable telemetry regarding which tools (e.g., PDF compressor vs. image converter) experience the highest demand, assisting in cloud infrastructure capacity planning.</li>
       </ul>
 
       <h3>3.4. Advertising &amp; Commercial Targeting Cookies (Google AdSense &amp; DoubleClick)</h3>
@@ -586,12 +586,12 @@ export const DEFAULT_LEGAL_PAGES: Record<string, LegalContent> = {
       </ul>
       <p>We reserve the right to temporarily modify, suspend, or decommission any utility or feature without prior notice or liability.</p>
 
-      <h2>8. Media Downloader &amp; Copyright Compliance Disclaimer</h2>
-      <p>InstantTool provides media extraction and video downloading utilities (including tools for YouTube, X, Facebook, and Instagram). These utilities are engineered and provided strictly for lawful, personal, and fair-use archiving:</p>
+      <h2>8. Fair Use &amp; Copyright Compliance Disclaimer</h2>
+      <p>InstantTool provides browser-based document, image, audio, and video editing utilities. These utilities are engineered and provided strictly for lawful personal, academic, and authorized commercial workflows:</p>
       <ul>
-        <li><strong>User Responsibility:</strong> You are solely and exclusively responsible for ensuring that you hold the legal right, copyright ownership, or explicit permission from the copyright holder to download, convert, or archive any media asset.</li>
-        <li><strong>Prohibition of Copyright Piracy:</strong> You are expressly prohibited from utilizing our download utilities to infringe upon intellectual property rights, pirate commercial films or music, or violate the terms of service of third-party content providers.</li>
-        <li><strong>Indemnity:</strong> InstantTool disclaims all legal liability for unauthorized downloads or copyright violations executed by users, and users agree to indemnify Techyfe against any legal actions arising from their copyright misuse.</li>
+        <li><strong>User Responsibility:</strong> You are solely and exclusively responsible for ensuring that you hold the legal right, copyright ownership, or explicit permission from the copyright holder to edit, convert, or process any media asset.</li>
+        <li><strong>Prohibition of Copyright Infringement:</strong> You are expressly prohibited from utilizing any utility to infringe upon intellectual property rights, process pirated commercial films or music, or violate third-party licensing terms.</li>
+        <li><strong>Indemnity:</strong> InstantTool disclaims all legal liability for unauthorized processing or copyright violations executed by users, and users agree to indemnify Techyfe against any legal actions arising from their copyright misuse.</li>
       </ul>
 
       <h2>9. Zero-Storage Architecture &amp; Data Loss Disclaimer</h2>

@@ -20,9 +20,9 @@ export interface ToolStatusItem {
 }
 
 export const COMPLETE_TOOLS_DIRECTORY: ToolStatusItem[] = [
-  // Video & Downloaders
-  { id: "youtube-downloader", name: "YouTube Downloader", category: "Video", href: "/video-tools/youtube-downloader", engine: "Direct Stream CDN", status: "ACTIVE", uptime: "99.99%", totalRuns: 24820, avgLatency: "14ms" },
-  { id: "instagram-downloader", name: "Instagram Downloader", category: "Video", href: "/video-tools/instagram-downloader", engine: "Direct Stream CDN", status: "ACTIVE", uptime: "99.98%", totalRuns: 16410, avgLatency: "16ms" },
+  // Video Studio Tools
+  { id: "video-editor", name: "Online Video Editor", category: "Video", href: "/video-tools/editor", engine: "FFmpeg.wasm Sandbox", status: "ACTIVE", uptime: "100%", totalRuns: 24820, avgLatency: "14ms" },
+  { id: "merge-video", name: "Merge Videos Online", category: "Video", href: "/video-tools/merge", engine: "FFmpeg.wasm Sandbox", status: "ACTIVE", uptime: "99.98%", totalRuns: 16410, avgLatency: "16ms" },
   { id: "trim-video", name: "Online Video Trimmer", category: "Video", href: "/video-tools/trim", engine: "FFmpeg.wasm Sandbox", status: "ACTIVE", uptime: "100%", totalRuns: 11250, avgLatency: "24ms" },
   { id: "crop-video", name: "Crop Video for Reels", category: "Video", href: "/video-tools/crop", engine: "FFmpeg.wasm Sandbox", status: "ACTIVE", uptime: "100%", totalRuns: 8940, avgLatency: "28ms" },
   { id: "change-video-speed", name: "Video Speed Changer", category: "Video", href: "/video-tools/change-speed", engine: "FFmpeg.wasm Sandbox", status: "ACTIVE", uptime: "100%", totalRuns: 6310, avgLatency: "30ms" },

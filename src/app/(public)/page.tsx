@@ -37,7 +37,7 @@ export const revalidate = 3600; // Cache page for 1 hour for ultra-fast TTFB
 
 export const metadata: Metadata = {
   title: "InstantTool - Free Online Tools (iLovePDF Alternative, Compress PDF, Video & AI Tools)",
-  description: "Free online file tools like iLovePDF: Compress PDF, Merge PDF, Split PDF, PDF to Word, JPG to PDF, Video to Audio Converter, YouTube Downloader, and AI Caption Generator. 100% free, private WebAssembly processing with zero watermarks.",
+  description: "Free online file tools like iLovePDF: Compress PDF, Merge PDF, Split PDF, PDF to Word, JPG to PDF, Video to Audio Converter, Image Compressor, and AI Caption Generator. 100% free, private WebAssembly processing with zero watermarks.",
   alternates: {
     canonical: "/"
   },
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     "pdf to excel",
     "pdf editor online",
     "caption generator free",
-    "youtube downloader",
+    "qr code generator",
     "color picker online",
     "video to audio converter online free",
     "image compressor",
@@ -696,14 +696,14 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Column 2: Video & Downloader Tools */}
+            {/* Column 2: Video Studio Tools */}
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mb-2.5 pb-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <span>Video &amp; Downloaders</span>
+                <span>Video Studio</span>
                 <span className="text-[10px] text-sky-600 font-mono">Trending</span>
               </h3>
               <ul className="space-y-1.5 sm:space-y-2 text-xs">
-                <li><Link href="/video-tools/youtube-downloader" className="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium block">Free YouTube Video Downloader</Link></li>
+                <li><Link href="/video-tools/editor" className="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium block">Online Video Editor &amp; Timeline</Link></li>
                 <li><Link href="/video-tools/trim" className="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium block">Online Video Trimmer &amp; Cutter</Link></li>
                 <li><Link href="/audio-tools" className="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium block">Video to Audio Converter Online</Link></li>
                 <li><Link href="/video-tools/crop" className="text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 font-medium block">Crop Video for Reels / TikTok</Link></li>

@@ -14,16 +14,16 @@ InstantTool (https://devigo.cloud) provides a suite of over 100 high-performance
 - [Rotate PDF](https://devigo.cloud/pdf-tools/rotate-pdf): Rotate portrait and landscape pages by 90, 180, or 270 degrees.
 - [Protect PDF](https://devigo.cloud/pdf-tools/protect-pdf): Secure PDF files with 128-bit / 256-bit AES encryption and user passwords.
 - [Unlock PDF](https://devigo.cloud/pdf-tools/unlock-pdf): Remove known permissions and passwords for authorized viewing.
-- [PDF to Image](https://devigo.cloud/pdf-tools/to-image): Convert PDF pages to high-DPI raster images (PNG, JPG, WebP).
+- [PDF to Image](https://devigo.cloud/pdf-tools/pdf-to-image): Convert PDF pages to high-DPI raster images (PNG, JPG, WebP).
 
 ### Video Tools
+- [Video Editor](https://devigo.cloud/video-tools/editor): Full-featured browser timeline for trimming, splicing, and editing video clips.
 - [Trim Video](https://devigo.cloud/video-tools/trim): Millisecond-accurate video timeline cutting without re-encoding quality loss.
 - [Crop Video](https://devigo.cloud/video-tools/crop): Crop video dimensions to 9:16 vertical reels, 1:1 square, or 16:9 widescreen.
 - [Change Speed](https://devigo.cloud/video-tools/speed): Adjust video playback speed from 0.25x slow motion to 4x hyperlapse.
 - [Rotate Video](https://devigo.cloud/video-tools/rotate): Reorient flipped or sideways camera recordings with 90-degree increments.
 - [Add Text to Video](https://devigo.cloud/video-tools/add-text): Overlay dynamic subtitles, captions, and watermarks onto video timelines.
-- [YouTube Downloader](https://devigo.cloud/video-tools/youtube-downloader): Download and transcode public video streams into MP4 or MP3.
-- [Instagram Downloader](https://devigo.cloud/video-tools/instagram-downloader): Download public reels and clips in original resolution.
+- [Extract Audio](https://devigo.cloud/video-tools/extract-audio): Demux crisp MP3 or WAV soundtracks from video recordings locally.
 
 ### Audio Tools
 - [Volume Booster](https://devigo.cloud/audio-tools/volume): Amplify low-gain dialogue up to 200% with true-peak LUFS limiter.
@@ -50,11 +50,11 @@ InstantTool (https://devigo.cloud) provides a suite of over 100 high-performance
 
 ### Developer Utilities
 - [JSON Formatter](https://devigo.cloud/dev-tools/json-formatter): Format, validate, and minify JSON trees with instant syntax coloring.
-- [JS Minifier](https://devigo.cloud/dev-tools/js-minifier): Compress JavaScript bundles and eliminate whitespace for optimal Core Web Vitals.
-- [CSS Minifier](https://devigo.cloud/dev-tools/css-minifier): Minify cascading stylesheets to reduce first-contentful-paint (FCP) latency.
-- [HTML Formatter](https://devigo.cloud/dev-tools/html-formatter): Clean up and auto-indent complex markup trees.
+- [JS Minifier](https://devigo.cloud/dev-tools/minify-js): Compress JavaScript bundles and eliminate whitespace for optimal Core Web Vitals.
+- [CSS Minifier](https://devigo.cloud/dev-tools/minify-css): Minify cascading stylesheets to reduce first-contentful-paint (FCP) latency.
+- [HTML Formatter](https://devigo.cloud/dev-tools/format-html): Clean up and auto-indent complex markup trees.
 - [Color Palette Generator](https://devigo.cloud/color-tools/color-palette): Generate accessible color harmonies and export Tailwind CSS color tokens.
-- [QR Code Generator](https://devigo.cloud/qr-tools/generate): Create customizable vector QR codes with embedded branding logos.
+- [QR Code Generator](https://devigo.cloud/qr-tools/generator): Create customizable static vector QR codes locally.
 
 ## Architectural & Privacy Guarantees
 - **Client-Side Execution**: Tools process files locally in user memory using WebAssembly (Wasm) and HTML5 Canvas.

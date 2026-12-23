@@ -62,8 +62,8 @@ InstantTool is architected with a strict privacy-first paradigm designed to elim
 4. **Rotate & Flip Video** (`/video-tools/rotate`)
    - Function: Reorients flipped smartphone recordings and portrait/landscape misalignments.
 
-5. **Downloaders** (`/video-tools/youtube-downloader`, `/video-tools/instagram-downloader`)
-   - Function: High-speed extraction of public video streams with quality selector (1080p, 720p, 480p, MP3 audio).
+5. **Video Merger & Resizer** (`/video-tools/merge`, `/video-tools/resize`)
+   - Function: Concatenate multi-clip sequences and resize aspect dimensions for social and web playback.
 
 ---
 

@@ -190,7 +190,7 @@ export async function generateMetadata({ params }: DynamicToolPageProps): Promis
     `best ${cleanToolName.toLowerCase()}`,
     `${cleanToolName.toLowerCase()} tool`,
     ...(isPdf ? ["ilovepdf", "ilovepdf alternative", "smallpdf alternative", "compress pdf free", "merge pdf free", "no watermark pdf", "free pdf tools"] : []),
-    ...(isVideo ? ["video to audio converter online free", "youtube downloader free", "video trimmer online", "video cutter", "download video hd"] : []),
+    ...(isVideo ? ["video to audio converter online free", "video editor online", "video trimmer online", "video cutter", "crop video"] : []),
     ...(isAudio ? ["audio joiner", "joiner", "audio merger online", "mp3 cutter online", "audio speed changer", "extract audio from video"] : []),
     ...(isAi ? ["caption generator free", "ai youtube keyword generator", "ai caption generator", "free ai tools", "ai detector free"] : []),
     ...(isColor ? ["color picker online", "online color picker", "palette generator", "hex color finder", "color code extractor"] : []),

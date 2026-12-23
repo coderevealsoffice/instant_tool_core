@@ -23,8 +23,8 @@ export async function GET() {
       },
       {
         "id": "video-tools",
-        "name": "Video & Media Downloader",
-        "description": "Fast video trimming, audio extraction, volume boost, and high-speed video downloader.",
+        "name": "Video & Audio Browser Studio",
+        "description": "Fast video trimming, cropping, audio extraction, volume boost, and client-side WebAssembly media editing.",
         "endpoint": "https://devigo.cloud/video-tools"
       },
       {

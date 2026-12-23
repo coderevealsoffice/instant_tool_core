@@ -25,8 +25,6 @@ import { VideoEditor } from "@/components/tools/VideoEditor"
 import { SignPdf } from "@/components/tools/SignPdf"
 import { GenericToolUploader } from "@/components/tools/GenericToolUploader"
 import { NoFileToolStarter } from "@/components/tools/NoFileToolStarter"
-import { YoutubeDownloaderCanvas } from "@/components/workspace/tools/video/youtube-downloader-canvas"
-import { InstagramDownloaderCanvas } from "@/components/workspace/tools/video/instagram-downloader-canvas"
 import { QrCanvas } from "@/components/workspace/tools/qr-canvas"
 import { MonitorPlay, Video, Mic, MessageSquare, Palette, Code2, FileCode2, Camera, QrCode } from "lucide-react"
 
@@ -494,20 +492,6 @@ export const toolsRegistry: Record<string, Record<string, ToolConfig>> = {
       headerColorClass: "bg-rose-700",
       toolComponent: <GenericToolUploader toolName="Stabilize Video" toolSlug="stabilize" category="video-tools" accept="video/*" />,
       ...generateSEOData("Stabilize Video", "video")
-    },
-    "youtube-downloader": {
-      title: "YouTube Downloader",
-      description: "Download high-quality videos and audio from YouTube instantly without watermarks.",
-      headerColorClass: "bg-red-600",
-      toolComponent: <YoutubeDownloaderCanvas />,
-      ...generateSEOData("YouTube Downloader", "video")
-    },
-    "instagram-downloader": {
-      title: "Instagram Downloader",
-      description: "Download Instagram Reels, Photos, and Videos in full resolution.",
-      headerColorClass: "bg-pink-600",
-      toolComponent: <InstagramDownloaderCanvas />,
-      ...generateSEOData("Instagram Downloader", "video")
     },
     "recorder": {
       title: "Video Recorder",

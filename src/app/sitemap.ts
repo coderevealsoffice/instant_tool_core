@@ -7,7 +7,7 @@ import { BUILTIN_BLOG_POSTS } from '@/lib/blogs-data'
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://devigo.cloud'
 
-// Exclude duplicate alias routes, thin doorway clones, and non-indexable routes from sitemap
+// Exclude duplicate alias routes and doorway clones from sitemap so every indexed URL carries unique value
 const EXCLUDED_SITEMAP_TOOLS = new Set([
   "qr-tools/url",
   "qr-tools/text",
@@ -20,8 +20,6 @@ const EXCLUDED_SITEMAP_TOOLS = new Set([
   "audio-tools/change-volume",
   "audio-tools/change-speed",
   "ai-tools/ai-detector",
-  "video-tools/youtube-downloader",
-  "video-tools/instagram-downloader",
 ])
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -31,12 +29,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const coreRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
     { url: `${baseUrl}/tools`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
-    { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
     { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/faqs`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/tutorials`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/help`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/faqs`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/creators`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${baseUrl}/education`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${baseUrl}/business`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
@@ -53,10 +52,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/ai-tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/qr-tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/converters`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/text-tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/dev-tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/color-tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${baseUrl}/color-tools/color-palette`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
   ]
 
-  // 3. Canonical Legal & Compliance Pages (Deduplicated)
+  // 3. Canonical Legal & Compliance Pages (Mandatory for AdSense Approval, Deduplicated)
   const legalRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/legal/privacy-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/legal/terms-of-service`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
@@ -79,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   })
 
-  // 5. Blog Posts (Baseline Builtin + DB Posts)
+  // 5. All High-Value Editorial Blog Posts (Baseline Builtin + DB Posts)
   const blogUrlMap = new Map<string, MetadataRoute.Sitemap[number]>()
 
   BUILTIN_BLOG_POSTS.forEach((post) => {
