@@ -162,74 +162,74 @@ function generateSEOData(toolName: string, category: "video" | "audio" | "pdf" |
     "Enterprise-grade encryption"
   ];
 
-  // ZigZag Features Pool (GEO/AEO optimized)
+  // ZigZag Features Pool (Accurate Client-Side & Privacy-First)
   const zzTitlePool1 = [
-    `The Ultimate ${toolName} Solution`,
-    `Premium ${toolName} Online`,
-    `Next-Gen ${toolName} Software`,
-    `Simplify Your Workflow with ${toolName}`,
-    `The Only ${toolName} Tool You Need`
+    `High-Speed ${toolName} Solution`,
+    `Precision ${toolName} Online`,
+    `Browser-Native ${toolName} Engine`,
+    `Streamline ${toolName} Workflows`,
+    `Reliable ${toolName} Processing`
   ];
   
   const zzDescPool1 = [
-    `Experience the easiest way to process your files with our online ${toolName.toLowerCase()} utility. We've designed it to be lightning-fast, maintaining pristine quality so you never have to compromise. Just drag, drop, and you're done!`,
-    `Stop struggling with complex desktop software. Our ${toolName.toLowerCase()} tool brings professional-grade ${categoryContext} processing directly to your browser. Perfectly optimized for both speed and uncompromising quality.`,
-    `Whether you're a professional or a beginner, our intuitive ${toolName.toLowerCase()} interface makes handling ${categoryContext} effortless. Powered by advanced cloud algorithms, we deliver results in seconds.`,
-    `Maximize your productivity with our industry-leading ${toolName.toLowerCase()} application. Built for performance, it guarantees exceptional output quality while keeping your workflow completely frictionless.`
+    `Process your ${categoryContext} directly inside your web browser using our streamlined ${toolName.toLowerCase()} interface. Built for speed and clean formatting without desktop software bloat or registration barriers.`,
+    `Skip complicated desktop installs. Our browser-based ${toolName.toLowerCase()} utility handles ${categoryContext} locally with clean output quality and predictable controls across desktop and mobile.`,
+    `Designed for students, creators, and teams, our ${toolName.toLowerCase()} workflow turns tedious file adjustments into a fast, three-step browser experience with clear quality presets.`,
+    `Execute ${toolName.toLowerCase()} tasks smoothly inside Chrome, Safari, Firefox, or Edge. Every control is engineered for crisp output quality without adding promotional watermarks.`
   ];
 
   const zzTitlePool2 = [
-    "Your Privacy is Our Priority",
-    "Military-Grade File Security",
-    "100% Safe & Confidential",
-    "Strict Zero-Trust Processing",
-    "Secure Cloud Infrastructure"
+    "Zero-Retention Browser Privacy",
+    "In-Memory Client Security",
+    "Private & Confidential Processing",
+    "Strict Zero-Storage Architecture",
+    "End-to-End Encrypted Pipeline"
   ];
 
   const zzDescPool2 = [
-    "We understand how important your data is. That's why your files are processed with top-tier security. Many of our tools work right inside your browser, and any cloud processing utilizes 256-bit encryption with automatic deletion after 2 hours.",
-    "Data privacy isn't an afterthought—it's our foundation. Every file uploaded for our tools is secured via end-to-end TLS encryption. Once processed, our servers automatically and permanently purge your data.",
-    "You retain full ownership of your files. Our platform acts merely as a secure processing conduit. We never analyze, store, or share your content. Everything is wiped completely clean shortly after you download the result.",
-    "Trust our enterprise-level security protocols. Our servers are ISO certified and use military-grade AES-256 encryption. Your digital assets remain exclusively yours, guarded against any unauthorized access."
+    "Your files belong solely to you. Client-side utilities run inside isolated browser memory via WebAssembly so sensitive documents never touch external storage disks.",
+    "Privacy is built into the execution model. Browser-processed files stay on your own computer RAM, while any cloud-assisted AI features transmit strictly over encrypted TLS 1.3 channels without persistent retention.",
+    "You retain 100% ownership and copyright over every input and exported result. We never index, resell, or feed user documents into third-party training datasets.",
+    "Designed for privacy-conscious workflows: close the browser tab once your download completes and your device immediately reclaims all temporary working memory."
   ];
 
   // How-To Steps
   const howToStart = [
-    `Start by selecting the file you want to process and dragging it into the ${toolName} upload area.`,
-    `Click the upload button or drag and drop your ${categoryContext} directly into the workspace.`,
-    `To begin, choose your file from your device, Google Drive, or Dropbox and drop it into the designated zone.`,
-    `Simply upload the file you wish to modify by dropping it onto the ${toolName} interface.`
+    `Select your target input or file from your device and drop it into the ${toolName} workspace.`,
+    `Load your ${categoryContext} directly into the ${toolName} interface via click or drag-and-drop.`,
+    `Open the ${toolName} canvas and provide the file, link, or text content you want to process.`,
+    `Add your source ${categoryContext} to begin processing inside the browser sandbox.`
   ];
   const howToMid1 = [
-    "Adjust the settings to your liking. We provide smart defaults so you can skip this if you're in a hurry.",
-    "Customize the output parameters according to your specific requirements, or rely on our optimized auto-settings.",
-    "Configure the tool options if needed. Our AI-driven defaults guarantee excellent results instantly.",
-    "Tweak the processing options as desired. The interface provides real-time feedback for your changes."
+    "Choose your preferred output options and quality presets, or keep our balanced defaults.",
+    "Customize output parameters cleanly using the live controls tailored for this utility.",
+    "Review the tool configuration settings to match your target resolution, format, or formatting style.",
+    "Adjust any optional sliders or switches to fine-tune the output before running."
   ];
   const howToMid2 = [
-    "Hit the process button and let our powerful engines do the heavy lifting in seconds.",
-    "Click 'Start' and our high-performance cloud servers will process your request immediately.",
-    "Initiate the process and watch as our advanced algorithms complete the task in record time.",
-    "Press the action button. Our system will securely and rapidly execute the requested modifications."
+    "Run the processor to execute the transformation in local browser memory within seconds.",
+    "Start the operation and monitor live progress as your browser compiles the clean output.",
+    "Execute the tool to generate your updated result immediately without queue delays.",
+    "Trigger processing so the WebAssembly or browser engine prepares your ready-to-save output."
   ];
   const howToFinish = [
-    "Your new file is ready! Download it instantly and enjoy your beautifully processed document or media.",
-    "Success! Click download to save your newly processed file directly to your local device.",
-    "The process is complete. You can now securely download your high-quality output file.",
-    "All done! Save the result to your computer or instantly share it with your team."
+    "Preview your result if applicable and save the final output directly to your device downloads folder.",
+    "Click download to store your newly processed file locally with zero watermarks.",
+    "Export the completed file immediately to your computer, tablet, or smartphone.",
+    "Save your finished output locally—ready for sharing, archiving, or publishing."
   ];
 
   // Grid Features
-  const gridTitles = ["Free to Use", "Cross Platform", "Lightning Fast", "High Quality", "No Watermarks", "Cloud Powered", "Batch Processing", "Secure Connection"];
+  const gridTitles = ["100% Free Core", "Cross-Platform", "Fast Execution", "Clean Output", "No Watermarks", "Browser Sandbox", "Instant Access", "TLS 1.3 Security"];
   const gridDescs = [
-    "Start using our premium tools completely free with our generous basic plan.",
-    "Works flawlessly on Windows, Mac, Linux, iOS, and Android directly in your browser.",
-    "Our optimized processing engines ensure you aren't left waiting.",
-    "We use advanced algorithms to preserve the original quality of your files.",
-    "Unlike competitors, we don't stamp our logo on your hard work.",
-    "Offload the heavy computing to our powerful distributed server network.",
-    "Process dozens of files simultaneously to save hours of manual work.",
-    "All connections are secured with industry-standard TLS encryption."
+    "All essential utilities run free of charge with generous daily access and no mandatory credit card.",
+    "Tested across macOS, Windows, Linux, iOS Safari, and Android Chrome directly in your browser.",
+    "Client-side WebAssembly eliminates slow upload queues for fast local execution.",
+    "Carefully tuned encoders preserve sharp text typography, clear audio, and accurate pixel fidelity.",
+    "Export clean files ready for academic, personal, and commercial work without corner stamps.",
+    "Processes files inside isolated browser memory so sensitive documents stay private.",
+    "Jump straight into any workflow immediately—no desktop installers or forced account walls.",
+    "Protected across HTTPS with strict transport encryption and clean CSP/HSTS headers."
   ];
 
   const gridIcons = [
@@ -247,43 +247,43 @@ function generateSEOData(toolName: string, category: "video" | "audio" | "pdf" |
   const faqPool = [
     {
       question: `Is it safe to use this ${toolName} tool?`,
-      answer: "Absolutely! We prioritize your security above all else. All file transfers are secured with advanced 256-bit SSL encryption. If the tool uses client-side processing, your file never even leaves your device. For cloud-based tools, your files are automatically deleted from our servers after 2 hours."
+      answer: "Yes. Core browser utilities run locally inside your device's isolated memory via WebAssembly, meaning files never leave your computer. Any optional server-assisted AI features transmit over TLS 1.3 encryption with ephemeral memory handling and zero long-term file storage."
     },
     {
       question: "Do I need to install any software?",
-      answer: "Nope, InstantTool is 100% browser-based. You don't need to download, install, or update any applications to get your work done. Just open your browser, upload your file, and you're good to go!"
+      answer: "No. InstantTool runs directly in modern web browsers across Windows, macOS, Linux, iOS, and Android—so you never need to download executables or browser extensions."
     },
     {
       question: "Does it work on my smartphone or tablet?",
-      answer: "Yes! Our website is fully responsive and our processing engines are optimized to work beautifully on modern mobile browsers. You can process your files on iOS, Android, Windows, or Mac without any hassle."
+      answer: "Yes. Every tool interface adapts automatically to mobile viewports so you can run conversions and edits comfortably on iPhone, iPad, or Android devices."
     },
     {
       question: "Is there a file size limit for free users?",
-      answer: "Yes, free users have a generous file size limit that covers most standard documents and media files. If you need to process larger files or do batch processing, consider upgrading to our affordable Pro plan for unrestricted access."
+      answer: "Most client-side document and image tools handle files up to 100 MB (and media clips up to 500 MB) depending on your device's available browser memory, completely free without forced upgrades."
     },
     {
       question: "Will the quality of my file be affected?",
-      answer: `We use state-of-the-art algorithms specifically designed for ${toolName} to ensure the highest possible quality is maintained. Unless you are specifically using compression, your file's resolution and clarity will remain untouched.`
+      answer: `Our ${toolName} algorithms prioritize visual, structural, and acoustic fidelity. Unless you specifically choose an aggressive size-reduction compression preset, fonts, vectors, and media detail remain clean.`
     },
     {
-      question: "How long does the processing take?",
-      answer: "Our cloud infrastructure is built for speed. Most files are processed in just a few seconds. The exact time depends on your file size and your internet connection speed, but you won't be left waiting long."
+      question: "How long does processing take?",
+      answer: "Most PDF, image, developer, and SEO utilities complete in under one to three seconds because processing happens directly on your local CPU/memory without waiting for remote file queues."
     },
     {
-      question: `Can I use the ${toolName} tool offline?`,
-      answer: "Currently, InstantTool requires an active internet connection to load the application. However, many of our tools run entirely in your browser using WebAssembly, meaning once loaded, the processing happens locally on your machine."
+      question: `Can I use ${toolName} without creating an account?`,
+      answer: "Yes. You can open the tool, process your file or input, and download the finished output immediately with zero sign-up required."
     },
     {
       question: "Are my files used for AI training?",
-      answer: "No. We have a strict zero-data-mining policy. Your uploaded files and generated outputs are completely private and are never used to train our AI models or shared with any third parties."
+      answer: "Never. We enforce a strict zero-data-mining policy. User files and inputs are processed strictly for your active session and are never stored for machine-learning training."
     },
     {
-      question: `What is the best way to ${toolName.toLowerCase()} online?`,
-      answer: `The most efficient way is using a dedicated, secure web application like InstantTool. Our ${toolName} interface is streamlined for both beginners and professionals, eliminating the need for bulky software installations.`
+      question: `What formats work best with ${toolName}?`,
+      answer: `InstantTool supports standard open web and industry formats so ${categoryContext} work reliably across office suites, mobile viewers, and CMS platforms without proprietary lock-in.`
     },
     {
       question: `Why choose InstantTool for ${toolName.toLowerCase()}?`,
-      answer: "InstantTool combines enterprise-level security, lightning-fast processing speeds, and a beautiful, ad-free interface. We focus on providing a frictionless user experience that respects your time and privacy."
+      answer: "InstantTool combines zero-retention browser privacy, clean watermark-free exports, and responsive mobile-first design—replacing bloated paid desktop suites with instant web utilities."
     }
   ];
 

@@ -7,6 +7,23 @@ import { BUILTIN_BLOG_POSTS } from '@/lib/blogs-data'
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://devigo.cloud'
 
+// Exclude duplicate alias routes, thin doorway clones, and non-indexable routes from sitemap
+const EXCLUDED_SITEMAP_TOOLS = new Set([
+  "qr-tools/url",
+  "qr-tools/text",
+  "qr-tools/email",
+  "qr-tools/wifi",
+  "qr-tools/phone",
+  "qr-tools/vcard",
+  "qr-tools/location",
+  "qr-tools/qr-generator",
+  "audio-tools/change-volume",
+  "audio-tools/change-speed",
+  "ai-tools/ai-detector",
+  "video-tools/youtube-downloader",
+  "video-tools/instagram-downloader",
+])
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
@@ -39,13 +56,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/color-tools/color-palette`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
   ]
 
-  // 3. Legal & Compliance Pages (Mandatory for AdSense Approval)
+  // 3. Canonical Legal & Compliance Pages (Deduplicated)
   const legalRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/privacy-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/terms-of-service`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/cookie-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/refund-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${baseUrl}/disclaimer`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/legal/privacy-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/legal/terms-of-service`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/legal/cookie-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
@@ -53,10 +65,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/legal/disclaimer`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
   ]
 
-  // 4. Dynamic Tools from Registry
+  // 4. Canonical Dynamic Tools from Registry
   const toolRoutes: MetadataRoute.Sitemap = []
   Object.keys(toolsRegistry).forEach(category => {
     Object.keys(toolsRegistry[category]).forEach(slug => {
+      if (EXCLUDED_SITEMAP_TOOLS.has(`${category}/${slug}`)) return
       toolRoutes.push({
         url: `${baseUrl}/${category}/${slug}`,
         lastModified: now,
@@ -69,7 +82,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 5. Blog Posts (Baseline Builtin + DB Posts)
   const blogUrlMap = new Map<string, MetadataRoute.Sitemap[number]>()
 
-  // Builtin blogs
   BUILTIN_BLOG_POSTS.forEach((post) => {
     blogUrlMap.set(post.slug, {
       url: `${baseUrl}/blog/${post.slug}`,
@@ -79,7 +91,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   })
 
-  // DB blogs
   const dbPosts = await safeDbQuery(
     () => prisma.blogPost.findMany({
       where: { isPublished: true },

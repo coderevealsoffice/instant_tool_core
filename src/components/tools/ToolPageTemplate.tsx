@@ -9,6 +9,7 @@ import { CheckCircle2, ChevronDown, ChevronUp, ArrowRight, ArrowUpRight, UploadC
 import { SupportDonationCTA } from "./SupportDonationCTA"
 import { AdSlot } from "@/components/common/AdSlot"
 import { BUILTIN_BLOG_POSTS } from "@/lib/blogs-data"
+import { getToolTechnicalDeepDive } from "@/lib/tool-deep-dives"
 
 export interface Feature {
   title: string
@@ -1090,6 +1091,7 @@ export function ToolPageTemplate({
     : "Drag & drop files here"
 
   const mockupData = getToolMockupData(safeSlug, cleanTitle, safeCategory)
+  const deepDive = getToolTechnicalDeepDive(safeSlug, cleanTitle, safeCategory)
 
   // Select top 3 relevant articles for internal linking and depth
   const relevantBlogs = (BUILTIN_BLOG_POSTS || []).filter(b => {
@@ -1596,7 +1598,9 @@ export function ToolPageTemplate({
                       <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg sm:rounded-xl bg-[#D7FB8E] text-slate-950 flex items-center justify-center font-black text-xs border border-black/10 shrink-0">
                         {idx + 1}
                       </div>
-                      <span className="truncate">Step {idx + 1}: {idx === 0 ? "Select & upload files" : idx === 1 ? "Configure preferences" : "Download output"}</span>
+                      <span className="truncate">
+                        Step {idx + 1}: {idx === 0 ? (isDownloader ? "Paste video URL" : isInteractiveEditor ? "Enter input or text" : "Select & upload files") : idx === 1 ? "Configure preferences" : "Export or download"}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -1678,9 +1682,70 @@ export function ToolPageTemplate({
         </section>
       )}
 
-      {/* 6. Technical Specifications & Standards */}
+      {/* 6. Engineering Deep Dive & Technical Specifications */}
       <section className="py-10 sm:py-20 px-2 sm:px-4 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800/80 font-sans">
         <div className="container mx-auto max-w-5xl">
+
+          {/* Tool-Specific Technical Overview & Real-World Use Cases */}
+          <div className="mb-12 sm:mb-16 space-y-8">
+            <div className="rounded-2xl sm:rounded-3xl p-5 sm:p-8 bg-[#FAFAFA] dark:bg-slate-900/50 border border-slate-200/90 dark:border-slate-800 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                <span>◆ {deepDive.engineName}</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                {deepDive.mechanicsTitle}
+              </h2>
+              <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                {deepDive.overview}
+              </p>
+              <ul className="grid sm:grid-cols-3 gap-3 pt-2">
+                {deepDive.mechanicsPoints.map((pt, i) => (
+                  <li key={i} className="p-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 mr-1.5">0{i + 1}.</span>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
+              {deepDive.useCases.map((uc, i) => (
+                <div key={i} className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    {uc.role}
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {uc.scenario}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/60">
+              <div className="space-y-1.5">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                  Practical Pro Tips
+                </div>
+                <ul className="space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  {deepDive.proTips.map((tip, i) => (
+                    <li key={i}>• {tip}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                {deepDive.relatedLinks.map((rl, i) => (
+                  <Link
+                    key={i}
+                    href={rl.href}
+                    className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
+                  >
+                    {rl.label} →
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4 border border-slate-200 dark:border-slate-700">
               <span>◆ Technical Architecture</span>

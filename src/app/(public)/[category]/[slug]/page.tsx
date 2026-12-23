@@ -200,17 +200,32 @@ export async function generateMetadata({ params }: DynamicToolPageProps): Promis
   ]
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://devigo.cloud"
-  const fullCanonicalUrl = `${appUrl}/${resolvedParams.category}/${resolvedParams.slug}`
+  const aliasCanonicalMap: Record<string, string> = {
+    "qr-tools/url": `${appUrl}/qr-tools/generator`,
+    "qr-tools/text": `${appUrl}/qr-tools/generator`,
+    "qr-tools/email": `${appUrl}/qr-tools/generator`,
+    "qr-tools/wifi": `${appUrl}/qr-tools/generator`,
+    "qr-tools/phone": `${appUrl}/qr-tools/generator`,
+    "qr-tools/vcard": `${appUrl}/qr-tools/generator`,
+    "qr-tools/location": `${appUrl}/qr-tools/generator`,
+    "qr-tools/qr-generator": `${appUrl}/qr-tools/generator`,
+    "audio-tools/change-volume": `${appUrl}/audio-tools/volume`,
+    "audio-tools/change-speed": `${appUrl}/audio-tools/speed`,
+    "ai-tools/ai-detector": `${appUrl}/seo-tools/ai-detector`,
+  }
+  const routeKey = `${resolvedParams.category}/${resolvedParams.slug}`
+  const isDuplicateAlias = Boolean(aliasCanonicalMap[routeKey])
+  const fullCanonicalUrl = aliasCanonicalMap[routeKey] || `${appUrl}/${routeKey}`
 
   return {
     title: seoTitle,
     description: seoDescription,
     keywords: seoKeywords,
     robots: {
-      index: true,
+      index: !isDuplicateAlias,
       follow: true,
       googleBot: {
-        index: true,
+        index: !isDuplicateAlias,
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
